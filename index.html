@@ -1,23 +1,88 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="어 그로브(A GROVE)가 만드는 앱과 게임을 만나보세요. Snowliner, Plico, iRemote의 다운로드와 지원 문의를 안내합니다.">
-  <title>A GROVE · 어 그로브</title>
-  <link rel="canonical" href="https://agrove.kr/">
-  <link rel="icon" href="assets/agrove.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="masthead">
-    <h1><img src="assets/agrove-banner.png" width="1440" height="392" alt="A GROVE"></h1>
-    <p>어 그로브가 만드는 앱과 게임</p>
-  </header>
-  <main class="wrap">
-    <section aria-labelledby="apps-heading">
-      <h2 id="apps-heading">앱과 게임</h2>
-      <ul class="apps">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A GROVE — 어느 한 정원</title>
+<meta name="description" content="하나씩 만들고, 오래 가꿉니다. A GROVE의 작업과 그 이름에 담긴 이야기를 소개합니다."><meta name="theme-color" content="#163029"><link rel="canonical" href="https://agrove.kr/"><link rel="icon" href="assets/agrove.png"><style>/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer always wins. */
+@layer od-layout {
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  /* media keeps its intrinsic ratio by default; never a distorted or cropped
+     cover by accident. height:auto lets the ratio win over an <img height="…">
+     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
+     AND add .od-media-cover together (per the core rule, only where a crop is
+     deliberate — tile thumbs, decorative fills — never on full-frame content). */
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
+  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+/* /OD-LAYOUT-PRIMITIVES v1 */
+</style><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="styles.css"><link rel="preload" as="image" href="assets/images/sunlit-garden.jpg"></head><body><a class="skip" href="#main">본문으로 이동</a>
+<header class="topbar"><div class="head wrap"><a class="identity" href="index.html" aria-label="A GROVE 홈"><img src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a>
+<div class="nav-wrap od-row"><nav class="nav" aria-label="주 메뉴"><a href="#works">가꾸는 작업</a><a href="#story">이름 이야기</a><a class="kit-link" href="#apps">앱과 게임</a></nav>
+<details class="mobile-nav"><summary aria-label="페이지 메뉴"></summary><nav class="mobile-panel" aria-label="페이지 메뉴"><a href="#works">가꾸는 작업</a><a href="#story">이름 이야기</a></nav></details></div></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-name"><div class="wrap hero-in"><div class="hero-copy">
+<p class="eyebrow ruled" lang="en">INDEPENDENT CREATIVE STUDIO</p>
+<h1 id="hero-name"><img src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></h1>
+<p class="lead">하나씩 만들고, 오래 가꿉니다.</p>
+<a class="hero-action" href="#works">작업 둘러보기 <span class="arrow" aria-hidden="true">↓</span></a></div>
+<img class="seal" src="assets/brand/garden-seal.svg" width="160" height="160" alt=""></div></section>
+<section class="wrap garden" id="works" aria-labelledby="works-title">
+  <div class="section-head">
+    <div><p class="eyebrow ruled">가꾸는 작업</p><h2 id="works-title" lang="en">The Garden</h2></div>
+  </div>
+  <article>
+    <a class="project-feature" href="assets/brand/mockups/slash-banner.png" aria-labelledby="slash-project-title slash-project-link">
+      <img class="od-media" src="assets/brand/mockups/slash-banner.png" width="2560" height="1440" loading="lazy" alt="짙은 숲빛 바탕에 세 사선과 A GROVE를 새긴 채널 배너">
+      <div class="project-copy">
+        <p class="project-type">브랜드 디자인</p>
+        <h3 id="slash-project-title">사선의 숲</h3>
+        <p>세 개의 사선이 A의 왼쪽 획으로 이어집니다. 작은 아이콘부터 넓은 배너까지, 이 정원의 이름을 담은 로고입니다.</p>
+        <span class="project-more" id="slash-project-link">배너 크게 보기 <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </article>
+</section>
+<section id="apps" class="wrap apps-section" aria-labelledby="apps-heading"><h2 id="apps-heading">앱과 게임</h2><ul class="apps">
         <li>
           <a class="card snowliner" href="https://apps.apple.com/kr/app/id6831170035" aria-label="Snowliner App Store에서 보기">
             <div class="art"><img src="assets/snowliner.png" alt="" width="160" height="160"></div>
@@ -36,9 +101,7 @@
             <div class="copy"><h3>iRemote</h3><p>iPhone과 iPad를 Mac의 무선 키보드와 트랙패드로 사용하세요.</p><span class="store">App Store <span aria-hidden="true">↗</span></span></div>
           </a>
         </li>
-      </ul>
-    </section>
-  </main>
-  <footer><div class="wrap contact"><h2>지원 문의</h2><a href="mailto:prxyeo@gmail.com">prxyeo@gmail.com <span aria-hidden="true">↗</span></a></div></footer>
-</body>
-</html>
+      </ul></section>
+<section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-in"><div class="story-label"><img src="assets/brand/grove.svg" alt="" width="132" height="116"><div><p class="eyebrow">이름 이야기</p><h2 id="story-title" lang="en">Our Roots</h2></div></div><div class="story-text"><h3>어느 한 정원, A GROVE</h3><p>처음 사업의 이름을 지을 때 작은 나무 정원을 떠올렸습니다. 제가 만드는 것 하나하나를 그 정원에 심은 나무처럼 여기고 싶었거든요. 이름을 붙이고 세상에 내놓은 뒤에도 자주 들여다보고 돌보려 합니다.</p></div></div></section>
+</main><footer class="foot wrap"><a href="index.html" aria-label="A GROVE 홈"><img class="foot-brand" src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a><small>© A GROVE</small><a href="mailto:prxyeo@gmail.com">지원 문의 · prxyeo@gmail.com</a></footer>
+<script>document.querySelectorAll(".mobile-nav a").forEach(link=>link.addEventListener("click",()=>link.closest("details").open=false));document.addEventListener("keydown",event=>{const menu=document.querySelector(".mobile-nav[open]");if(event.key==="Escape"&&menu){menu.open=false;menu.querySelector("summary").focus()}});</script></body></html>
