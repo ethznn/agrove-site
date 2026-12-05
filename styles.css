@@ -1,17 +1,17 @@
 .apps-section {
-  padding-top: calc(var(--section-space) / 2);
+  padding-top: var(--section-space);
   padding-bottom: var(--section-space);
 }
-.apps-section h2 {
-  font-size: clamp(23px, 2vw, 30px);
+.apps-section h1 {
+  font-size: clamp(32px, 3.6vw, 50px);
   line-height: 1.25;
   letter-spacing: -.04em;
 }
 .apps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin: 20px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -33,6 +33,7 @@
 .snowliner { --tint: #deece8; }
 .plico { --tint: #ece7f2; }
 .iremote { --tint: #e1eaf7; }
+.sideby { --tint: #e7e4dd; }
 .art img {
   width: clamp(58px, 5.5vw, 76px);
   border-radius: 23%;
@@ -45,11 +46,11 @@
   gap: 8px;
   padding: clamp(16px, 1.8vw, 24px);
 }
-.card h3 { font-size: clamp(20px, 1.65vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
+.card h2 { font-size: clamp(20px, 1.65vw, 25px); line-height: 1.2; letter-spacing: -.035em; }
 .copy p { color: var(--muted); font-size: 15px; line-height: 1.55; }
-.store { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 650; }
+.more { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 650; }
 .card:hover { border-color: #668573; }
-.card:hover .store { text-decoration: underline; text-underline-offset: 3px; }
+.card:hover .more { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 767px) {
   .apps { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
   .card { display: grid; grid-template-columns: clamp(68px, 19vw, 100px) 1fr; }
@@ -57,5 +58,12 @@
   .art img { width: clamp(44px, 12vw, 56px); }
   .copy { gap: 4px; padding: 14px 16px; }
   .copy p { font-size: 14px; }
-  .store { padding-top: 4px; }
+  .more { padding-top: 4px; }
 }
+
+@media (min-width: 1100px) {
+  .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.catalog-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.catalog-page main { flex: 1; }
+.catalog-page footer { border-top: 1px solid var(--line); }

@@ -57,7 +57,7 @@ img { display: block; max-width: 100%; height: auto; }
 .section-head { margin-bottom: 24px; }
 .section-head h2, .story h2 { margin-top: 6px; font: 500 clamp(42px, 4vw, 60px)/1 var(--serif); letter-spacing: -.04em; }
 .project-feature, .story-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--column-gap); align-items: center; }
-.project-feature { padding-bottom: calc(var(--section-space) / 2); border-bottom: 1px solid var(--line); }
+.project-feature { padding-bottom: var(--section-space); }
 .project-feature img { width: 100%; border-radius: 4px; }
 .project-copy { max-width: 43ch; }
 .project-type { color: var(--muted); font-size: 13px; }

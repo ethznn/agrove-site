@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>앱과 게임 · A GROVE</title>
+  <meta name="description" content="어 그로브가 만든 Snowliner, Plico, iRemote, Sideby를 만나보세요.">
+  <link rel="canonical" href="https://agrove.kr/apps/">
+  <link rel="icon" href="../assets/agrove.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="catalog-page">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="topbar"><div class="head wrap"><a class="identity" href="../" aria-label="A GROVE 홈"><img src="../assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a>
+<div class="nav-wrap od-row"><nav class="nav" aria-label="주 메뉴"><a href="../#works">가꾸는 작업</a><a href="../#story">이름 이야기</a><a class="kit-link" href="../apps/" aria-current="page">앱과 게임</a></nav>
+<details class="mobile-nav"><summary aria-label="페이지 메뉴"></summary><nav class="mobile-panel" aria-label="페이지 메뉴"><a href="../#works">가꾸는 작업</a><a href="../#story">이름 이야기</a></nav></details></div></div></header>
+<main id="main" class="wrap apps-section">
+  <h1>앱과 게임</h1>
+  <ul class="apps">
+      <li>
+        <a class="card snowliner" href="https://apps.apple.com/kr/app/id6831170035" aria-label="Snowliner App Store에서 보기">
+          <div class="art"><img src="../assets/snowliner.png" alt="" width="160" height="160"></div>
+          <div class="copy">
+            <h2>Snowliner</h2>
+            <p>휴대폰을 기울여 설산을 내려오는 스노보드 게임.</p>
+            <span class="more">App Store에서 보기 <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card plico" href="https://plico.kr/" aria-label="Plico 소개 보기">
+          <div class="art"><img src="../assets/plico.png" alt="" width="160" height="160"></div>
+          <div class="copy">
+            <h2>Plico</h2>
+            <p>할 일과 캘린더를 함께 보며 오늘 할 일에 시간을 마련하는 플래너.</p>
+            <span class="more">소개 보기 <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card iremote" href="https://apps.apple.com/kr/app/id6836695787" aria-label="iRemote App Store에서 보기">
+          <div class="art"><img src="../assets/iremote.png" alt="" width="160" height="160"></div>
+          <div class="copy">
+            <h2>iRemote</h2>
+            <p>iPhone과 iPad를 Mac의 무선 키보드와 트랙패드로 쓰는 앱.</p>
+            <span class="more">App Store에서 보기 <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card sideby" href="https://ethznn.github.io/sideby/ko/" aria-label="Sideby 소개 보기">
+          <div class="art"><img src="../assets/sideby.png" alt="" width="160" height="160"></div>
+          <div class="copy">
+            <h2>Sideby</h2>
+            <p>Mac의 여러 데스크탑을 함께 전환하고 작업별 창 배치를 저장하는 앱.</p>
+            <span class="more">소개 보기 <span aria-hidden="true">↗</span></span>
+          </div>
+        </a>
+      </li>
+  </ul>
+</main>
+<footer class="foot wrap"><a href="../" aria-label="A GROVE 홈"><img class="foot-brand" src="../assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a><small>© A GROVE</small><a href="mailto:prxyeo@gmail.com">지원 문의 · prxyeo@gmail.com</a></footer>
+<script>document.querySelectorAll(".mobile-nav a").forEach(link=>link.addEventListener("click",()=>link.closest("details").open=false));document.addEventListener("keydown",event=>{const menu=document.querySelector(".mobile-nav[open]");if(event.key==="Escape"&&menu){menu.open=false;menu.querySelector("summary").focus()}});</script>
+</body>
+</html>
