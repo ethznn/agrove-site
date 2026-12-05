@@ -1,24 +1,50 @@
-:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #162e28; background: #f7f5ed; }
+:root {
+  color-scheme: light;
+  --ink: #152f28;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--ink);
+  background: #faf9f5;
+}
 * { box-sizing: border-box; }
 body { margin: 0; }
-.wrap { width: min(880px, 88%); margin-inline: auto; }
-header { background: #162e28; color: #f4efdf; }
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 260px; padding-block: 40px; }
-.hero img { width: clamp(72px, 17vw, 152px); height: auto; }
-h1 { font-size: clamp(2.5rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -.065em; margin: 0; }
-.hero p { margin: 14px 0 0; }
-main { padding-block: 44px; }
-h2 { font-size: 1rem; margin: 0 0 18px; }
-.apps { list-style: none; padding: 0; margin: 0; border-top: 1px solid #83958a; }
-li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 24px 0; border-bottom: 1px solid #c2c9bd; }
-h3 { margin: 0; font-size: 1.65rem; letter-spacing: -.035em; }
-li p { margin: 6px 0 0; color: #40584d; line-height: 1.6; word-break: keep-all; }
-a { color: inherit; text-underline-offset: .24em; padding-block: 8px; }
-a:hover { color: #386248; }
-a:focus-visible { outline: 3px solid #48745a; outline-offset: 4px; }
-li a { flex-shrink: 0; }
-footer { padding-top: 36px; }
-@media (max-width: 520px) {
-  .hero { min-height: 180px; }
-  li { flex-direction: column; align-items: flex-start; gap: 4px; }
+.wrap { width: min(1096px, calc(100% - 80px)); margin-inline: auto; }
+.masthead { overflow: hidden; text-align: center; background: #f0eddf; padding: clamp(35px, 5vw, 70px) 0 clamp(30px, 4vw, 50px); }
+.masthead h1 { margin: 0; line-height: 0; }
+.masthead img { width: min(1280px, 128%); max-width: none; height: clamp(100px, 10vw, 150px); object-fit: cover; object-position: center; position: relative; left: 50%; transform: translateX(-50%); display: block; }
+.masthead p { margin: 8px 0 0; font-size: .94rem; color: #42574b; }
+main { padding-block: clamp(34px, 5vw, 64px); }
+h2, h3, p { margin: 0; }
+h2 { font-size: 1.2rem; letter-spacing: -.035em; }
+.apps { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.card { display: flex; height: 100%; flex-direction: column; border: 1px solid #d9dfd6; border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; background: #fffefa; }
+.art { position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; background: var(--tint); aspect-ratio: 2 / 1; }
+.art::before, .art::after { content: ""; position: absolute; z-index: -1; width: 76%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); }
+.art::before { right: 54%; bottom: 18%; }
+.art::after { left: 52%; top: 20%; }
+.snowliner { --tint: #daecea; --line: #b4d5d1; }
+.plico { --tint: #e9e3f5; --line: #d2c7e8; }
+.iremote { --tint: #dce8fb; --line: #bed2ee; }
+.art img { width: clamp(76px, 7vw, 98px); height: auto; border-radius: 23%; box-shadow: 0 5px 15px #192e351c; }
+.copy { padding: 22px; display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
+h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.1; letter-spacing: -.045em; }
+.copy p { margin: 9px 0 20px; line-height: 1.6; color: #4d6056; word-break: keep-all; }
+.store { margin-top: auto; font-size: .84rem; font-weight: 650; }
+.store span { margin-left: .18em; }
+.card:hover { border-color: #668573; }
+.card:hover .store { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #44705d; outline-offset: 4px; }
+footer { background: var(--ink); color: #f5f2e7; }
+.contact { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-block: 32px; }
+.contact h2 { font-size: 1rem; }
+.contact a { color: inherit; text-underline-offset: 4px; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 36px); }
+  .masthead img { width: 155%; height: 94px; }
+  .apps { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .card { flex-direction: row; border-radius: 14px; }
+  .art { flex: 0 0 clamp(82px, 24vw, 132px); aspect-ratio: auto; }
+  .art img { width: clamp(54px, 13.5vw, 76px); }
+  .copy { padding: 16px; }
+  .copy p { font-size: .9rem; line-height: 1.45; margin: 5px 0 9px; }
+  .contact { padding-block: 24px; }
 }

@@ -10,20 +10,35 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <div class="wrap hero">
-      <div><h1>A GROVE</h1><p>어 그로브가 만드는 앱과 게임</p></div>
-      <img src="assets/agrove.png" alt="" width="152" height="152">
-    </div>
+  <header class="masthead">
+    <h1><img src="assets/agrove-banner.png" width="1440" height="392" alt="A GROVE"></h1>
+    <p>어 그로브가 만드는 앱과 게임</p>
   </header>
   <main class="wrap">
-    <h2>앱과 게임</h2>
-    <ul class="apps">
-      <li><div><h3>Snowliner</h3><p>휴대폰을 기울여 설산을 내려오는 스노보드 게임.</p></div><a href="https://apps.apple.com/kr/app/id6831170035" aria-label="Snowliner App Store에서 보기">App Store <span aria-hidden="true">↗</span></a></li>
-      <li><div><h3>Plico</h3><p>오늘 집중할 일을 정하고 타이머로 몰입하는 앱.</p></div><a href="https://apps.apple.com/kr/app/id6766375791" aria-label="Plico App Store에서 보기">App Store <span aria-hidden="true">↗</span></a></li>
-      <li><div><h3>iRemote</h3><p>iPhone과 iPad를 Mac의 무선 키보드와 트랙패드로 사용하세요.</p></div><a href="https://apps.apple.com/kr/app/id6836695787" aria-label="iRemote App Store에서 보기">App Store <span aria-hidden="true">↗</span></a></li>
-    </ul>
-    <footer><h2>지원 문의</h2><a href="mailto:prxyeo@gmail.com">prxyeo@gmail.com</a></footer>
+    <section aria-labelledby="apps-heading">
+      <h2 id="apps-heading">앱과 게임</h2>
+      <ul class="apps">
+        <li>
+          <a class="card snowliner" href="https://apps.apple.com/kr/app/id6831170035" aria-label="Snowliner App Store에서 보기">
+            <div class="art"><img src="assets/snowliner.png" alt="" width="160" height="160"></div>
+            <div class="copy"><h3>Snowliner</h3><p>휴대폰을 기울여 설산을 내려오는 스노보드 게임.</p><span class="store">App Store <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card plico" href="https://apps.apple.com/kr/app/id6766375791" aria-label="Plico App Store에서 보기">
+            <div class="art"><img src="assets/plico.png" alt="" width="160" height="160"></div>
+            <div class="copy"><h3>Plico</h3><p>오늘 집중할 일을 정하고 타이머로 몰입하는 앱.</p><span class="store">App Store <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </li>
+        <li>
+          <a class="card iremote" href="https://apps.apple.com/kr/app/id6836695787" aria-label="iRemote App Store에서 보기">
+            <div class="art"><img src="assets/iremote.png" alt="" width="160" height="160"></div>
+            <div class="copy"><h3>iRemote</h3><p>iPhone과 iPad를 Mac의 무선 키보드와 트랙패드로 사용하세요.</p><span class="store">App Store <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
+  <footer><div class="wrap contact"><h2>지원 문의</h2><a href="mailto:prxyeo@gmail.com">prxyeo@gmail.com <span aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>
