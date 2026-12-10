@@ -1,87 +1,68 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A GROVE — 어느 한 정원</title>
-<meta name="description" content="하나씩 만들고, 오래 가꿉니다. A GROVE의 작업과 그 이름에 담긴 이야기를 소개합니다."><meta name="theme-color" content="#163029"><link rel="canonical" href="https://agrove.kr/"><link rel="icon" href="assets/agrove.png"><style>/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
-   Put this @layer first; product CSS outside the layer always wins. */
-@layer od-layout {
-  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
-
-  /* containers */
-  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
-  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
-  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
-  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
-  .od-fill    { flex: 1 1 0; min-width: 0; }
-  .od-fixed   { flex: none; }
-  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
-
-  /* stacked information: each piece is its own line — never sibling inline spans */
-  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
-  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
-  .od-tile { display: grid; grid-template-rows: auto 1fr; }
-  :where(.od-tile) > :where(*) { display: block; }
-
-  /* media keeps its intrinsic ratio by default; never a distorted or cropped
-     cover by accident. height:auto lets the ratio win over an <img height="…">
-     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
-     AND add .od-media-cover together (per the core rule, only where a crop is
-     deliberate — tile thumbs, decorative fills — never on full-frame content). */
-  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
-  .od-media-cover { object-fit: cover; }
-
-  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
-  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
-
-  /* data text only — authored copy is rewritten to its budget instead */
-  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
-  .od-clamp-2 { -webkit-line-clamp: 2; }
-  .od-clamp-3 { -webkit-line-clamp: 3; }
-  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
-  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
-  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
-
-  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
-  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
-  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
-
-  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
-  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
-  .od-rail::-webkit-scrollbar { display: none; }
-  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
-  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
-
-  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
-  .od-touch  { min-width: 44px; min-height: 44px; }
-}
-/* /OD-LAYOUT-PRIMITIVES v1 */
-</style><link rel="stylesheet" href="assets/site.css"><link rel="preload" as="image" href="assets/images/sunlit-garden.jpg"></head><body><a class="skip" href="#main">본문으로 이동</a>
-<header class="topbar"><div class="head wrap"><a class="identity" href="index.html" aria-label="A GROVE 홈"><img src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a>
-<div class="nav-wrap od-row"><nav class="nav" aria-label="주 메뉴"><a href="#works">가꾸는 작업</a><a href="#story">이름 이야기</a><a class="kit-link" href="apps/">앱과 게임</a></nav>
-<details class="mobile-nav"><summary aria-label="페이지 메뉴"></summary><nav class="mobile-panel" aria-label="페이지 메뉴"><a href="#works">가꾸는 작업</a><a href="#story">이름 이야기</a></nav></details></div></div></header>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A GROVE · 어 그로브</title>
+<meta name="description" content="어 그로브(A GROVE)는 앱과 게임, 웹 서비스를 만드는 스튜디오예요.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://agrove.kr/"><link rel="alternate" hreflang="ko" href="https://agrove.kr/"><link rel="alternate" hreflang="en" href="https://agrove.kr/en/"><link rel="alternate" hreflang="x-default" href="https://agrove.kr/en/">
+<meta property="og:title" content="A GROVE · 어 그로브"><meta property="og:description" content="어 그로브(A GROVE)는 앱과 게임, 웹 서비스를 만드는 스튜디오예요."><meta property="og:image" content="https://agrove.kr/assets/agrove-banner.png"><meta property="og:url" content="https://agrove.kr/">
+<link rel="icon" href="assets/agrove.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/grove.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="topbar"><div class="head wrap">
+<a class="identity" href="./" aria-label="A GROVE 홈"><img src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a>
+<nav class="nav" aria-label="주 메뉴"><a href="#work">프로젝트</a><a class="nav-about" href="#about">소개</a><a href="#contact">문의</a><div class="lang" role="group" aria-label="언어"><span aria-current="true">KO</span><a href="en/" lang="en" hreflang="en">EN</a></div></nav>
+</div></header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-name"><div class="wrap hero-in"><div class="hero-copy">
-<p class="eyebrow ruled" lang="en">INDEPENDENT CREATIVE STUDIO</p>
-<h1 id="hero-name"><img src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></h1>
-<p class="lead">하나씩 만들고, 오래 가꿉니다.</p>
-<a class="hero-action" href="#works">작업 둘러보기 <span class="arrow" aria-hidden="true">↓</span></a></div>
-<img class="seal" src="assets/brand/garden-seal.svg" width="160" height="160" alt=""></div></section>
-<section class="wrap garden" id="works" aria-labelledby="works-title">
-  <div class="section-head">
-    <div><p class="eyebrow ruled">가꾸는 작업</p><h2 id="works-title" lang="en">The Garden</h2></div>
-  </div>
-  <article>
-    <a class="project-feature" href="assets/brand/mockups/slash-banner.png" aria-labelledby="slash-project-title slash-project-link">
-      <img class="od-media" src="assets/brand/mockups/slash-banner.png" width="2560" height="1440" loading="lazy" alt="짙은 숲빛 바탕에 세 사선과 A GROVE를 새긴 채널 배너">
-      <div class="project-copy">
-        <p class="project-type">브랜드 디자인</p>
-        <h3 id="slash-project-title">사선의 숲</h3>
-        <p>세 개의 사선이 A의 왼쪽 획으로 이어집니다. 작은 아이콘부터 넓은 배너까지, 이 정원의 이름을 담은 로고입니다.</p>
-        <span class="project-more" id="slash-project-link">배너 크게 보기 <span aria-hidden="true">↗</span></span>
-      </div>
-    </a>
-  </article>
+<section class="hero" data-grove-host aria-labelledby="hero-title">
+<canvas class="grove" aria-hidden="true"></canvas>
+<div class="wrap hero-in">
+<p class="eyebrow">A GROVE · Independent studio</p>
+<h1 id="hero-title">만들고,<br><em>열심히 가꿉니다.</em></h1>
+<div class="actions"><a class="btn btn-solid" href="#work">프로젝트 <span class="arrow" aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="#contact">문의</a></div>
+</div>
 </section>
-<section class="story" id="story" aria-labelledby="story-title"><div class="wrap story-in"><div class="story-label"><img src="assets/brand/grove.svg" alt="" width="132" height="116"><div><p class="eyebrow">이름 이야기</p><h2 id="story-title" lang="en">Our Roots</h2></div></div><div class="story-text"><h3>어느 한 정원, A GROVE</h3><p>처음 사업의 이름을 지을 때 작은 나무 정원을 떠올렸습니다. 제가 만드는 것 하나하나를 그 정원에 심은 나무처럼 여기고 싶었거든요. 이름을 붙이고 세상에 내놓은 뒤에도 자주 들여다보고 돌보려 합니다.</p></div></div></section>
-</main><footer class="foot wrap"><a href="index.html" aria-label="A GROVE 홈"><img class="foot-brand" src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a><small>© A GROVE</small><a href="mailto:prxyeo@gmail.com">지원 문의 · prxyeo@gmail.com</a></footer>
-<script>document.querySelectorAll(".mobile-nav a").forEach(link=>link.addEventListener("click",()=>link.closest("details").open=false));document.addEventListener("keydown",event=>{const menu=document.querySelector(".mobile-nav[open]");if(event.key==="Escape"&&menu){menu.open=false;menu.querySelector("summary").focus()}});</script></body></html>
+<section class="section work" id="work" aria-labelledby="work-title">
+<div class="wrap section-head reveal"><div><p class="eyebrow">Projects</p><h2 id="work-title">가꾸고 있는 것들</h2></div>
+<div class="rail-nav"><button type="button" class="rail-btn" data-dir="-1" aria-controls="plots" aria-label="이전 프로젝트">←</button><button type="button" class="rail-btn" data-dir="1" aria-controls="plots" aria-label="다음 프로젝트">→</button></div></div>
+<ul class="plots reveal" id="plots" data-rail><li><a class="plot" href="https://apps.apple.com/kr/app/id6831170035">
+<div class="plot-top"><img src="assets/snowliner.png" alt="" width="64" height="64" loading="lazy"><span class="tag">게임</span></div>
+<h3>Snowliner</h3><p>휴대폰을 기울여 설산을 내려오는 스노보드 게임.</p><span class="more">App Store에서 보기 <span aria-hidden="true">↗</span></span><svg class="tree" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 128V38" stroke="#5f8a5d" stroke-width="3" stroke-linecap="round"/><path d="M50 99.2Q46.7 82.7 28.0 87.1Q36.8 98.1 50 99.2Z" fill="#5f8a5d"/><path d="M50 99.2Q53.3 82.7 72.0 87.1Q63.2 98.1 50 99.2Z" fill="#5f8a5d"/><path d="M50 84.3Q47.1 69.7 30.5 73.6Q38.3 83.3 50 84.3Z" fill="#5f8a5d"/><path d="M50 84.3Q52.9 69.7 69.5 73.6Q61.7 83.3 50 84.3Z" fill="#5f8a5d"/><path d="M50 69.4Q47.4 56.7 33.0 60.1Q39.8 68.6 50 69.4Z" fill="#5f8a5d"/><path d="M50 69.4Q52.6 56.7 67.0 60.1Q60.2 68.6 50 69.4Z" fill="#5f8a5d"/><path d="M50 54.6Q47.8 43.6 35.4 46.5Q41.3 53.8 50 54.6Z" fill="#5f8a5d"/><path d="M50 54.6Q52.2 43.6 64.6 46.5Q58.7 53.8 50 54.6Z" fill="#5f8a5d"/><path d="M50 39.7Q48.2 30.6 37.9 33.0Q42.7 39.1 50 39.7Z" fill="#5f8a5d"/><path d="M50 39.7Q51.8 30.6 62.1 33.0Q57.3 39.1 50 39.7Z" fill="#5f8a5d"/><path d="M50 32Q44 42 50 50Q56 42 50 32Z" fill="#5f8a5d"/></svg>
+</a></li>
+<li><a class="plot" href="https://plico.kr/">
+<div class="plot-top"><img src="assets/plico.png" alt="" width="64" height="64" loading="lazy"><span class="tag">앱</span></div>
+<h3>Plico</h3><p>할 일과 캘린더를 함께 보며 오늘 할 일에 시간을 마련하는 플래너.</p><span class="more">소개 보기 <span aria-hidden="true">↗</span></span><svg class="tree" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 128V56" stroke="#7fa36b" stroke-width="3" stroke-linecap="round"/><path d="M50 104.6Q46.7 88.1 28.0 92.5Q36.8 103.5 50 104.6Z" fill="#7fa36b"/><path d="M50 104.6Q53.3 88.1 72.0 92.5Q63.2 103.5 50 104.6Z" fill="#7fa36b"/><path d="M50 88.5Q47.2 74.5 31.3 78.2Q38.8 87.5 50 88.5Z" fill="#7fa36b"/><path d="M50 88.5Q52.8 74.5 68.7 78.2Q61.2 87.5 50 88.5Z" fill="#7fa36b"/><path d="M50 72.4Q47.7 60.8 34.6 63.9Q40.8 71.6 50 72.4Z" fill="#7fa36b"/><path d="M50 72.4Q52.3 60.8 65.4 63.9Q59.2 71.6 50 72.4Z" fill="#7fa36b"/><path d="M50 56.2Q48.2 47.2 37.9 49.6Q42.7 55.6 50 56.2Z" fill="#7fa36b"/><path d="M50 56.2Q51.8 47.2 62.1 49.6Q57.3 55.6 50 56.2Z" fill="#7fa36b"/><path d="M50 50Q44 60 50 68Q56 60 50 50Z" fill="#7fa36b"/></svg>
+</a></li>
+<li><a class="plot" href="https://apps.apple.com/kr/app/id6836695787">
+<div class="plot-top"><img src="assets/iremote.png" alt="" width="64" height="64" loading="lazy"><span class="tag">앱</span></div>
+<h3>iRemote</h3><p>iPhone과 iPad를 Mac의 무선 키보드와 트랙패드로 쓰는 앱.</p><span class="more">App Store에서 보기 <span aria-hidden="true">↗</span></span><svg class="tree" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 128V30" stroke="#24493a" stroke-width="3" stroke-linecap="round"/><path d="M50 96.8Q46.7 80.3 28.0 84.7Q36.8 95.7 50 96.8Z" fill="#24493a"/><path d="M50 96.8Q53.3 80.3 72.0 84.7Q63.2 95.7 50 96.8Z" fill="#24493a"/><path d="M50 83.9Q47.0 68.9 30.0 72.9Q38.0 82.9 50 83.9Z" fill="#24493a"/><path d="M50 83.9Q53.0 68.9 70.0 72.9Q62.0 82.9 50 83.9Z" fill="#24493a"/><path d="M50 71.0Q47.3 57.5 32.0 61.1Q39.2 70.1 50 71.0Z" fill="#24493a"/><path d="M50 71.0Q52.7 57.5 68.0 61.1Q60.8 70.1 50 71.0Z" fill="#24493a"/><path d="M50 58.1Q47.6 46.1 33.9 49.3Q40.4 57.3 50 58.1Z" fill="#24493a"/><path d="M50 58.1Q52.4 46.1 66.1 49.3Q59.6 57.3 50 58.1Z" fill="#24493a"/><path d="M50 45.2Q47.9 34.7 35.9 37.5Q41.6 44.5 50 45.2Z" fill="#24493a"/><path d="M50 45.2Q52.1 34.7 64.1 37.5Q58.4 44.5 50 45.2Z" fill="#24493a"/><path d="M50 32.3Q48.2 23.2 37.9 25.7Q42.7 31.7 50 32.3Z" fill="#24493a"/><path d="M50 32.3Q51.8 23.2 62.1 25.7Q57.3 31.7 50 32.3Z" fill="#24493a"/><path d="M50 24Q44 34 50 42Q56 34 50 24Z" fill="#24493a"/></svg>
+</a></li>
+<li><a class="plot" href="https://sidebymac.app/ko/">
+<div class="plot-top"><img src="assets/sideby.png" alt="" width="64" height="64" loading="lazy"><span class="tag">앱</span></div>
+<h3>Sideby</h3><p>Mac의 여러 데스크탑을 함께 전환하고 작업별 창 배치를 저장하는 앱.</p><span class="more">소개 보기 <span aria-hidden="true">↗</span></span><svg class="tree" viewBox="0 0 100 130" aria-hidden="true"><path d="M50 128V48" stroke="#adc59c" stroke-width="3" stroke-linecap="round"/><path d="M50 102.2Q46.7 85.7 28.0 90.1Q36.8 101.1 50 102.2Z" fill="#adc59c"/><path d="M50 102.2Q53.3 85.7 72.0 90.1Q63.2 101.1 50 102.2Z" fill="#adc59c"/><path d="M50 88.9Q47.1 74.2 30.5 78.1Q38.3 87.9 50 88.9Z" fill="#adc59c"/><path d="M50 88.9Q52.9 74.2 69.5 78.1Q61.7 87.9 50 88.9Z" fill="#adc59c"/><path d="M50 75.5Q47.4 62.8 33.0 66.2Q39.8 74.7 50 75.5Z" fill="#adc59c"/><path d="M50 75.5Q52.6 62.8 67.0 66.2Q60.2 74.7 50 75.5Z" fill="#adc59c"/><path d="M50 62.2Q47.8 51.3 35.4 54.2Q41.3 61.5 50 62.2Z" fill="#adc59c"/><path d="M50 62.2Q52.2 51.3 64.6 54.2Q58.7 61.5 50 62.2Z" fill="#adc59c"/><path d="M50 48.9Q48.2 39.8 37.9 42.2Q42.7 48.3 50 48.9Z" fill="#adc59c"/><path d="M50 48.9Q51.8 39.8 62.1 42.2Q57.3 48.3 50 48.9Z" fill="#adc59c"/><path d="M50 42Q44 52 50 60Q56 52 50 42Z" fill="#adc59c"/></svg>
+</a></li></ul>
+</section>
+<section class="about section" id="about" aria-labelledby="about-title"><div class="wrap about-in">
+<div class="about-lead reveal"><p class="eyebrow">About</p><h2 id="about-title">A GROVE는<br>작은 숲이라는 뜻이에요.</h2><p>만든 것을 한 그루씩 심고, 내놓은 뒤에도 잘 자라도록 계속 다듬고 돌봐요. 로고의 세 사선은 A의 왼쪽 획으로 이어져요.</p></div>
+<div class="about-side reveal" style="--d:.12s"><h3 class="do-label">하는 일</h3><ul class="do"><li><strong>앱</strong><span>iPhone, iPad, Mac</span></li><li><strong>게임</strong><span>모바일 게임</span></li><li><strong>웹 서비스</strong><span>작은 도구와 사이트</span></li><li><strong>영상</strong><span>만드는 과정 기록</span></li></ul></div>
+</div></section>
+<section class="section wrap contact" id="contact" aria-labelledby="contact-title"><div class="contact-card reveal">
+<div><p class="eyebrow">Contact</p><h2 id="contact-title">문의</h2><p>앱 사용 문의, 제안, 협업 모두 메일로 받아요.</p></div>
+<a class="btn btn-light" href="mailto:prxyeo@gmail.com">메일 보내기 <span aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+<a href="./" aria-label="A GROVE"><img class="foot-brand" src="assets/brand/slash-lockup.svg" width="638" height="102" alt="A GROVE"></a>
+<small>© A GROVE</small>
+<a class="mail" href="mailto:prxyeo@gmail.com">지원 문의 · prxyeo@gmail.com</a>
+<dl class="biz" aria-label="사업자 정보"><div><dt>상호</dt><dd>어 그로브(A GROVE)</dd></div><div><dt>대표</dt><dd>이현호</dd></div><div><dt>사업자등록번호</dt><dd>604-61-00690</dd></div><div><dt>주소</dt><dd>서울특별시 강동구 천호대로 1024, 제B동 11층 1106-64호</dd></div></dl>
+</div></footer>
+</body>
+</html>
